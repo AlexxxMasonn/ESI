@@ -1,0 +1,362 @@
+/* ================= GENERAL STYLES ================= */
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f8;
+  color: #1a1a1a;
+}
+
+li::marker {
+  color: white;
+  content: "‣"; 
+}
+
+ul li {
+  list-style-position: outside; /* default */
+  padding-left: 10px;            /* adds extra space from bullet */
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  background-color: #1e4ca1; /* Navy */
+  padding: 15px 0;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar.scrolled {
+  background-color: #1b365f; /* Solid navy */
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.nav-container {
+  width: 90%;
+  margin: auto;
+  display: flex;
+  justify-content: space-between; /* keeps logo left, hamburger right */
+  align-items: center;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+}
+
+.nav-links ::marker {
+  content: none;
+}
+
+/* UL hover effect */
+nav ul li::after {
+  content: '';
+  width: 0;
+  height: 2px;
+  background: white;
+  display: block;
+  margin: auto;
+  transition: 0.5s;
+}
+
+nav ul li:hover::after {
+  width: 100%;
+}
+
+nav ul li:nth-child(4)::after {
+  width: 0;
+}
+
+/* ================= BUTTONS ================= */
+
+.btn {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #0056b3; /* Darker blue */
+  transform: translateY(-2px); /* Slight lift */
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid white;
+}
+
+.btn-outline:hover {
+  background-color: white;
+  color: #0a1f44; /* Navy text */
+  border-color: #0a1f44;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+  background-color: #1b365f;
+  color: white;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+/* ================= SERVICES ================= */
+
+.services {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.service-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.icons {
+  height: 50px;
+  width: auto;
+  margin-bottom: 15px;
+}
+
+.card {
+  background-color: white;
+  /* background-image: url('../assets/outboundcallbg.jpg'); may need ../ if CSS is in css/ folder */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 8px;
+  color: black;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* ================= PRICING ================= */
+
+.pricing {
+  padding: 20px;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.pricing-cards {
+  display: grid;
+  gap: 50px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  justify-items: center;
+  padding: 20px;
+}
+
+.price-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.pricing-cards h2 {
+  color: #007bff;
+}
+
+.price-card1,
+.price-card3 {
+  position: relative;
+  background: #1e4ca1;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  width: 100%;
+  max-width: 300px;
+  height: 300px;
+  border-radius: 14px;
+  color: white;
+  padding: 2px;
+  transition: all 0.3s ease;
+}
+
+.featured {
+  position: relative;
+  overflow: hidden;
+  background-color: #DDE1E6;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  width: 100%;
+  max-width: 300px;
+  height: 300px;
+  border-radius: 14px;
+  color: white;
+  padding: 2px;
+  z-index: 2; /* ensures text is above pseudo-elements */
+}
+
+.featured::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: conic-gradient(
+    from 60deg,
+    #007bff,
+    transparent 120deg,
+    #007bff,
+    transparent 240deg,
+    #007bff
+  );
+  animation: spin-effect 4s linear infinite;
+  filter: blur(10px);
+  z-index: 0; /* behind everything */
+}
+
+.featured::after {
+  content: '';
+  position: absolute;
+  inset: 5px;                 /* border thickness */
+  background: #1b365f;        /* same as card background */
+  border-radius: 12px;
+  z-index: 1; /* behind text but above glow */
+}
+
+.featured > * {
+  position: relative;
+  z-index: 2; /* direct children above pseudo-elements */
+}
+
+@keyframes spin-effect {
+  from {
+    transform: rotate(360deg);
+  }
+}
+
+/* ================= NOINFO SECTION ================= */
+
+.noinfo {
+  background-image: url('../assets/hero-bg2.png');
+  padding: 190px 20px;
+  background-size: cover;
+  background-position: bottom;
+}
+
+/* ================= FORM ================= */
+
+.quote-form {
+  padding: 60px 20px;
+  max-width: 500px;
+  margin: auto;
+}
+
+/* ================= ENDLINE ================= */
+
+.endline {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+/* ================= LOGO SIZE ================= */
+
+.logo img {
+  max-height: 150px;
+  width: auto; /* Keeps proportions */
+  padding: 10px 0 0 0;
+}
+
+/* ================= HAMBURGER MENU ================= */
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+  transition: all 0.3s ease;
+}
+
+.hamburger span {
+  display: block;
+  height: 3px;
+  width: 25px;
+  background: white;
+  border-radius: 2px;
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0; /* hide middle line */
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+@media (max-width: 768px) {
+
+  .logo img {
+    height: 60px; /* smaller on mobile */
+  }
+
+  .hamburger {
+    display: flex;
+    order: 2;
+    margin-right: 20px;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    left: auto;
+    background-color: #0a1f44; /* navy */
+    width: 200px;
+    text-align: left;
+    flex-direction: column;
+    padding: 20px;
+    display: none; /* hidden initially */
+  }
+
+  .nav-links li {
+    margin-bottom: 15px;
+  }
+
+  .nav-links li:last-child {
+    margin-bottom: 0;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+}
+
+/* ================= SMOOTH SCROLL ================= */
+
+
